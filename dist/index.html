@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#fbfbff">
+ <title>Relay — Switch AI. Keep your context.</title>
+ <meta name="description" content="Turn AI conversations into portable project memory. Keep decisions, technical details, and next steps together when you switch AI tools.">
+ <link rel="icon" type="image/svg+xml" href="marks/relay.svg">
+ <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="workspace.css">
+ <script defer src="motion.js"></script>
+ <script defer src="app.js"></script>
+</head>
+<body id="home">
+ <div id="site">
+  <div class="opening">
+   <header class="navbar">
+    <a class="brand" href="#home" aria-label="Relay home"><img src="marks/relay.svg" alt="">Relay</a>
+    <nav aria-label="Main" id="primary">
+     <a href="#how-it-works">How it works</a>
+     <a href="#features">Features</a>
+     <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+     <button class="login" data-do="login">Log in</button>
+     <button class="btn dark" data-do="signup">Get started</button>
+     <button class="icon-btn hamburger" data-do="menu" aria-controls="primary" aria-expanded="false" aria-label="Toggle navigation"><svg class="ic"><use href="marks/ui.svg#Menu"/></svg></button>
+    </div>
+   </header>
+   <main>
+    <section class="hero" aria-labelledby="page-title">
+     <div class="waves" aria-hidden="true"><canvas></canvas></div>
+     <div class="floaters" aria-hidden="true">
+      <div class="tile pos0"><img src="motion/0.webp" alt="" fetchpriority="high"></div>
+      <div class="tile pos1"><img src="motion/1.webp" alt="" fetchpriority="high"></div>
+      <div class="tile pos2"><img src="motion/2.webp" alt=""></div>
+      <div class="tile pos3"><img src="motion/3.webp" alt=""></div>
+     </div>
+     <div class="pitch">
+      <h1 id="page-title">Switch AI.<br>Keep your <em>context.</em></h1>
+      <p>Relay turns your AI conversations into portable project memory.<br class="wide"> Pick up where you left off in any AI tool.</p>
+      <div class="hero-actions">
+       <button class="btn primary" data-do="signup">Get started free</button>
+       <button class="btn outline" data-do="demo"><svg class="ic play"><use href="marks/ui.svg#Play"/></svg>View demo</button>
+      </div>
+     </div>
+    </section>
+    <section class="product" aria-label="Sample Relay dashboard">
+      <div class="glass"><div class="workspace sample" id="preview"></div></div>
+      <div class="product-more"><button class="btn outline" data-do="demo"><svg class="ic"><use href="marks/ui.svg#Maximize2"/></svg>Explore demo</button></div>
+    </section>
+   </main>
+  </div>
+  <section id="how-it-works" aria-labelledby="how-title" class="story">
+   <div class="story-sticky">
+    <div class="diagram-area">
+     <div class="diagram" aria-hidden="true">
+      <svg viewBox="0 0 540 480" fill="none">
+       <g stroke="#b7a8fe" stroke-width="1.25" id="routes">
+        <path d="M110 114H165Q195 114 195 144V210Q195 240 225 240H270"/>
+        <path d="M430 114H375Q345 114 345 144V210Q345 240 315 240H270"/>
+        <path d="M110 366H165Q195 366 195 336V270Q195 240 225 240H270"/>
+        <path d="M430 366H375Q345 366 345 336V270Q345 240 315 240H270"/>
+       </g>
+       <use href="#routes" class="stream"/>
+      </svg>
+      <div class="core"><img alt="" src="marks/relay.svg"></div>
+      <div class="part"><div></div><span>ChatGPT</span></div>
+      <div class="part"><div></div><span>Claude</span></div>
+      <div class="part"><div></div><span>Gemini</span></div>
+      <div class="part"><div></div><span>Cursor</span></div>
+     </div>
+    </div>
+    <div class="steps">
+     <span class="eyebrow">How it works</span>
+     <h2 id="how-title">From chat to <em>handoff.</em></h2>
+     <div class="step-list">
+      <button data-step="0" aria-pressed="true"><b>Add your conversations</b><span>Paste a chat or drop in an exported file. Keep conversations from different tools together in one project.</span></button>
+      <button data-step="1" aria-pressed="false"><b>Review your project memory</b><span>Check the project summary, technical decisions and open tasks. Edit anything that needs more detail.</span></button>
+      <button data-step="2" aria-pressed="false"><b>Continue in another tool</b><span>Choose your next AI tool and copy the handoff into a new chat. Start with the next task already in focus.</span></button>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section id="features" class="features content-width">
+   <div>
+    <span class="eyebrow">Features</span>
+    <h2>Decide what <em>travels.</em></h2>
+    <p>Take the details that matter to your next conversation. Try the sample handoff for Hive, a GPU sharing project.</p>
+    <div class="check-options" id="options"></div>
+   </div>
+   <div class="paper">
+    <div class="paper-head"><div><img src="marks/claude-color.svg" alt="">Handoff for Claude</div><span>Sample</span></div>
+    <div id="excerpt"></div>
+    <div class="paper-bottom"><span id="estimate"></span><button class="btn primary small" data-do="copy-sample">Copy handoff</button></div>
+   </div>
+  </section>
+  <section id="faq" class="faq content-width">
+   <div><span class="eyebrow">FAQ</span><h2>Common <em>questions.</em></h2></div>
+   <div class="answers">
+    <details><summary>What is a handoff?</summary><p>A handoff is a short brief you paste into a new AI conversation. It includes your project goal, decisions, current problems and what you want to do next.</p></details>
+    <details><summary>Which AI tools can I use?</summary><p>Relay has handoff formats for ChatGPT, Claude, Gemini and Cursor. You can also copy plain text or download a Markdown or JSON file for other tools. Relay doesn’t sign in to your AI accounts.</p></details>
+    <details><summary>How do I add a conversation?</summary><p>After signing up, choose a project and select Add context. Paste a conversation or upload a text, Markdown or JSON export. Check the new memory before copying it anywhere.</p></details>
+    <details><summary>Do I need an account?</summary><p>You can explore the sample dashboard without one. Creating your own projects, adding conversations, copying and downloading handoffs require signup. This preview simulates email confirmation in your browser.</p></details>
+    <details><summary>Where is my data stored?</summary><p>This frontend preview keeps your workspace in this browser tab. It uses local rules to organize text and doesn’t send your chats to an AI model or a database. Use sample data only. Closing the tab can clear your work.</p></details>
+   </div>
+  </section>
+  <footer>
+   <div class="closing"><h2>Keep your <em>context.</em></h2><button class="btn primary" data-do="signup">Get started free</button></div>
+   <div class="navbar"><a class="brand" href="#home"><img src="marks/relay.svg" alt="">Relay</a>
+   <div><a href="#how-it-works">How it works</a><a href="#features">Features</a><a href="#faq">FAQ</a></div>
+   <span>© 2026 Relay</span></div>
+  </footer>
+ </div>
+ <div id="app" hidden></div>
+ <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+ <div id="toast" role="status" aria-live="polite"></div>
+ <noscript>Enable JavaScript to explore your project workspace.</noscript>
+</body>
+</html>
